@@ -19,7 +19,7 @@ export const Screen = ()=>{
             <button className="secondary" onClick={() => setx("signin")}>Log in</button>
         </div>
         </div> : 
-         <Home />
+         <Home logout={() =>logout(setPage)} />
             }
         </div>
 
@@ -93,3 +93,8 @@ const Form1 = ({x, onback,onlogin}) => {
     </div>
     )
 }
+
+    function logout(setpage){
+        localStorage.removeItem("token");
+        setpage(1);
+    }   

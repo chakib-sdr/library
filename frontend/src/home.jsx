@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
+
 const cover_id = [10832290, 6941459, 14630218, 10952280, 12639079, 14612610, 9144523, 382159];
 
-export function Home() {
+export function Home({logout}) {
   const [option,setOption] = useState(null);
   return (
     <div>
@@ -14,6 +15,7 @@ export function Home() {
           <button onClick={() => setOption("delete")}>Delete Book</button>
           <button onClick={() => setOption("view")}>View disponible books</button>
           <button onClick={() => setOption("view1")}>View your list</button>
+          <button onClick={() => logout()}>Logout</button>
         </div>
       </header>
     <h2 className="sectiontitle">Featured covers</h2>
@@ -164,4 +166,5 @@ const Form = ({ option, setOption }) => {
     </form>
     </div>
   );
+  
 };
